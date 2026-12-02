@@ -1,0 +1,6 @@
+{
+  "name": "NordScolaire — Cahier de devoirs & Portail Canada",
+  "description": "Tableau de bord scolaire canadien (1re année, primaire et secondaire) avec suivi en temps réel des devoirs et notes, notifications automatisées et portail sécurisé des bulletins et absences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

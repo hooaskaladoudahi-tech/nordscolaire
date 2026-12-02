@@ -1,0 +1,642 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace profile and automated notification preferences",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "activeRole": {
+          "type": "string",
+          "enum": ["enseignant", "parent", "eleve"]
+        },
+        "province": {
+          "type": "string",
+          "enum": ["QC", "ON", "NB", "BC", "AB", "MB"]
+        },
+        "notifyParentOnSubmit": {
+          "type": "boolean"
+        },
+        "notifyOnGradePublished": {
+          "type": "boolean"
+        },
+        "notifyOnAbsence": {
+          "type": "boolean"
+        },
+        "lowGradeThreshold": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "activeRole",
+        "province",
+        "notifyParentOnSubmit",
+        "notifyOnGradePublished",
+        "notifyOnAbsence",
+        "lowGradeThreshold",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Canadian student enrolled across Grade 1, Primary 2-6, or Secondary 1-5",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": [
+            "1re année",
+            "2e année",
+            "3e année",
+            "4e année",
+            "5e année",
+            "6e année",
+            "Secondaire 1",
+            "Secondaire 2",
+            "Secondaire 3",
+            "Secondaire 4",
+            "Secondaire 5"
+          ]
+        },
+        "cycle": {
+          "type": "string",
+          "enum": ["1re année", "Primaire (2e–6e)", "Secondaire (1–5)"]
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "province": {
+          "type": "string",
+          "enum": ["QC", "ON", "NB", "BC", "AB", "MB"]
+        },
+        "homeroomTeacher": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "avatarKey": {
+          "type": "string",
+          "enum": ["grade1", "grade4", "secondary", "monogram"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "parentUid",
+        "studentUid",
+        "fullName",
+        "gradeLevel",
+        "cycle",
+        "schoolName",
+        "province",
+        "homeroomTeacher",
+        "avatarKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeworkAssignment": {
+      "title": "HomeworkAssignment",
+      "description": "Homework notebook entry with real-time submission and grading",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gradeLevel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cycle": {
+          "type": "string",
+          "enum": ["1re année", "Primaire (2e–6e)", "Secondaire (1–5)"]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "term": {
+          "type": "string",
+          "enum": ["Étape 1", "Étape 2", "Étape 3"]
+        },
+        "weight": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["à_faire", "rendu", "corrigé", "en_retard"]
+        },
+        "submittedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "studentNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "grade": {
+          "type": "number"
+        },
+        "competencyLevel": {
+          "type": "string",
+          "enum": [
+            "Non évalué",
+            "Très satisfaisant",
+            "Satisfaisant",
+            "En progression",
+            "À consolider"
+          ]
+        },
+        "teacherFeedback": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "parentUid",
+        "studentUid",
+        "studentId",
+        "studentName",
+        "gradeLevel",
+        "cycle",
+        "subject",
+        "title",
+        "instructions",
+        "dueDate",
+        "term",
+        "weight",
+        "status",
+        "submittedAt",
+        "studentNote",
+        "grade",
+        "competencyLevel",
+        "teacherFeedback",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BulletinReport": {
+      "title": "BulletinReport",
+      "description": "Official Canadian term report card managed in the secure portal",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gradeLevel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cycle": {
+          "type": "string",
+          "enum": ["1re année", "Primaire (2e–6e)", "Secondaire (1–5)"]
+        },
+        "schoolYear": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "term": {
+          "type": "string",
+          "enum": ["Étape 1", "Étape 2", "Étape 3"]
+        },
+        "overallAverage": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["brouillon", "publié"]
+        },
+        "parentAcknowledged": {
+          "type": "boolean"
+        },
+        "generalComment": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "subjectSummaries": {
+          "type": "array"
+        },
+        "absencesCount": {
+          "type": "number"
+        },
+        "latesCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "parentUid",
+        "studentUid",
+        "studentId",
+        "studentName",
+        "gradeLevel",
+        "cycle",
+        "schoolYear",
+        "term",
+        "overallAverage",
+        "status",
+        "parentAcknowledged",
+        "generalComment",
+        "subjectSummaries",
+        "absencesCount",
+        "latesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AbsenceRecord": {
+      "title": "AbsenceRecord",
+      "description": "Student absence and tardiness record with parent justification workflow",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gradeLevel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["absence", "retard"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["non_justifiée", "justifiée"]
+        },
+        "justificationReason": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "recordedBy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "parentUid",
+        "studentUid",
+        "studentId",
+        "studentName",
+        "gradeLevel",
+        "date",
+        "period",
+        "type",
+        "status",
+        "justificationReason",
+        "recordedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolNotification": {
+      "title": "SchoolNotification",
+      "description": "Automated notification dispatched to parents and students",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "recipientRole": {
+          "type": "string",
+          "enum": ["parent", "eleve", "tous"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["devoir", "note", "absence", "bulletin"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "automated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "parentUid",
+        "studentUid",
+        "studentId",
+        "studentName",
+        "recipientRole",
+        "category",
+        "title",
+        "message",
+        "isRead",
+        "automated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrPlusDownload": {
+      "title": "TrPlusDownload",
+      "description": "Digital workbook download log for tr+ library accounts",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workbookId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["1re année", "Primaire (2e–6e)", "Secondaire (1–5)", "Tous âges (18+)"]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "format": {
+          "type": "string",
+          "enum": ["HTML Interactif", "Impression PDF"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "workbookId",
+        "title",
+        "ageGroup",
+        "subject",
+        "format",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user workspace configuration and notification preferences"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled Canadian students across primary and secondary cycles"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/HomeworkAssignment" },
+      "description": "Homework notebook assignments, submissions, and real-time grades"
+    },
+    "/bulletins/{bulletinId}": {
+      "schema": { "$ref": "#/entities/BulletinReport" },
+      "description": "Term report cards in the secure portal"
+    },
+    "/absences/{absenceId}": {
+      "schema": { "$ref": "#/entities/AbsenceRecord" },
+      "description": "Student absences and tardiness records"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/SchoolNotification" },
+      "description": "Automated alerts for parents and students"
+    },
+    "/trplus_downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/TrPlusDownload" },
+      "description": "Downloaded digital workbooks per authenticated tr+ user"
+    }
+  }
+}
